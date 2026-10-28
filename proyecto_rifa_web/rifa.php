@@ -18,16 +18,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($accion === "agregar") {
         $_SESSION["cantidad_rifa"]++;
-        $mensaje = "¡Agregaste un número a la rifa!";
+        $_SESSION["mensaje_rifa"] = "Agregaste un número a la rifa";
     } elseif ($accion === "quitar") {
         if ($_SESSION["cantidad_rifa"] > 0) {
             $_SESSION["cantidad_rifa"]--;
-            $mensaje = "Quitaste un número de la rifa.";
+            $_SESSION["mensaje_rifa"] = "Quitaste un número de la rifa.";
         } else {
-            $mensaje = "No puedes tener una cantidad negativa de números.";
+            $_SESSION["mensaje_rifa"] = "No puedes tener una cantidad negativa de números.";
         }
     }
+
+    header("Location: rifa.php");
+    exit;
 }
+
+$mensaje = $_SESSION["mensaje_rifa"] ?? "";
+unset($_SESSION["mensaje_rifa"]);
+
 
 $cantidad = $_SESSION["cantidad_rifa"];
 $precio = 2000;
